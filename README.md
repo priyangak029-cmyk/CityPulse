@@ -1,36 +1,35 @@
-# CityPulse — Smart City Intelligence Dashboard
+# CityPulse — Smart City Intelligence Platform
 
-CityPulse is a mobile-friendly prototype for exploring urban challenges such as traffic congestion, flood risk and waste-management reports.
+A mobile-friendly smart-city prototype for community issue reporting and urban awareness.
 
-## Features
-- Responsive dashboard for desktop and Android browsers
-- Traffic, flood-risk and waste-report overview cards
-- Illustrative schematic city activity map
-- Community issue-report form (sample reports are added to the current page)
-- English and Tamil interface labels
-- Interactive rainfall-and-drainage what-if estimator (transparent rule-based demo, not AI)
-- Illustrative air-quality snapshot panel
-- Clear sample-data and prototype notices
+## Current features
+- Responsive dashboard for Android and desktop
+- Traffic, flood-risk and air-quality demo indicators with clear data disclaimers
+- Rainfall/drainage scenario estimator (rule-based demonstration, not a validated forecast)
+- English and Tamil labels for key dashboard elements
+- Community issue form with Firebase Cloud Firestore persistence when configured
+- Anonymous Firebase Authentication for public demo submissions
+- Local-device fallback when Firebase has not yet been configured
 
-## Data disclaimer
-**This version uses illustrative sample data only.** It does not connect to live traffic feeds, weather services, flood sensors, municipal systems or emergency services. The overview flood score and air-quality values are fixed illustrative demo values, not live measurements. The what-if estimator uses a simple visible rule based on user-entered rainfall and drainage condition; it is not machine learning, a validated forecast, or an emergency warning. The map is schematic and must not be used for navigation. Reports are not sent to authorities.
+## Firebase setup (required for cloud reports)
+1. Open the [Firebase Console](https://console.firebase.google.com/) and create/select a project.
+2. Add a **Web app** to the Firebase project and copy its web configuration.
+3. In this GitHub repository, open `firebase-config.js` and replace every `YOUR_...` value with the matching Firebase web app configuration value. This web config is intended to be public; never put service-account credentials or private server keys here.
+4. In Firebase Console → Authentication → Sign-in method, enable **Anonymous**.
+5. In Firebase Console → Firestore Database, create a database.
+6. Open Firestore Rules and publish the rules from `firestore.rules` in this repository.
+7. Wait for GitHub Pages to redeploy, then reload the website. The sidebar should say **Firebase connected · reports sync**.
 
-Do not use this prototype for safety-critical decisions. A real deployment requires reliable data providers, location-specific model validation, security and privacy reviews, and coordination with relevant public authorities.
+### Firestore security
+The included rules require Firebase Authentication (anonymous sign-in), validate report fields and limit public reads to the latest report collection. Anonymous authentication is suitable for a hackathon demo, not a substitute for production abuse prevention. Before public launch, add App Check, rate limiting/moderation, retention policies and a stronger user identity/reporting workflow.
 
-## Deploy with GitHub Pages
-1. Open the repository on GitHub.
-2. Go to Settings → Pages.
-3. Under Build and deployment, choose Deploy from a branch.
-4. Select branch main and folder /(root), then save.
-5. Wait for GitHub Pages to publish the site. The URL will appear in Pages settings.
+## Data honesty and safety
+Traffic, flood overview, map markers and air-quality values remain illustrative sample content. The rainfall estimator is a transparent arithmetic demonstration, not AI, a validated flood forecast or an emergency warning. Reports are community submissions, not official municipal tickets. Do not use this prototype for safety-critical decisions or include personal/sensitive information in reports.
+
+Live traffic, weather, AQI and authoritative flood alerts require trusted providers, clear attribution, timestamps and location-specific validation. No such live data feed is claimed as connected in this version.
+
+## Deployment
+GitHub Pages serves the static site from the repository root. Commits to the configured Pages branch trigger deployment automatically.
 
 ## Technology
-HTML, CSS and vanilla JavaScript. No build step or API key is required for this demo.
-
-## Roadmap
-- Connect trusted, documented traffic and weather data sources
-- Add verified geographic map layers
-- Build and validate a location-specific flood-risk model using verified rainfall, drainage, elevation and historical flood data
-- Integrate official air-quality measurements and show source timestamps
-- Add secure report storage and moderation
-- Improve Tamil translation and accessibility testing
+HTML, CSS, vanilla JavaScript modules, Firebase Web SDK, Firebase Authentication and Cloud Firestore.
